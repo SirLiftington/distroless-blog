@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>The Ghost of Zero-Day Past: Why Santa Isn&#39;t the Only One Landing in December | Distroless</title>
+<meta name="keywords" content="devsecops, appsec, vulnerabilities, ai, threat-intel, incident-response">
+<meta name="description" content="Are LLMs fueling a surge in holiday zero-days, or is it just PagerDuty PTSD? A look at CVE volume, AI acceleration, and why December hurts so much.">
+<meta name="author" content="James">
+<link rel="canonical" href="http://localhost:1313/posts/ghost-of-zero-day-past/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.95ae6e9689bd0037456375629f411acbf8ed76e0e9a7599900ad281f9526dee6.css" integrity="sha256-la5ulom9ADdFY3Vin0Eay/jtduDpp1mZAK0oH5Um3uY=" rel="preload stylesheet" as="style">
+<link rel="icon" href="http://localhost:1313/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
+<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
+<link rel="mask-icon" href="http://localhost:1313/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="http://localhost:1313/posts/ghost-of-zero-day-past/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="http://localhost:1313/posts/ghost-of-zero-day-past/">
+  <meta property="og:site_name" content="Distroless">
+  <meta property="og:title" content="The Ghost of Zero-Day Past: Why Santa Isn&#39;t the Only One Landing in December">
+  <meta property="og:description" content="Are LLMs fueling a surge in holiday zero-days, or is it just PagerDuty PTSD? A look at CVE volume, AI acceleration, and why December hurts so much.">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-11-20T12:00:00+00:00">
+    <meta property="article:modified_time" content="2026-11-20T12:00:00+00:00">
+    <meta property="article:tag" content="Devsecops">
+    <meta property="article:tag" content="Appsec">
+    <meta property="article:tag" content="Vulnerabilities">
+    <meta property="article:tag" content="Ai">
+    <meta property="article:tag" content="Threat-Intel">
+    <meta property="article:tag" content="Incident-Response">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="The Ghost of Zero-Day Past: Why Santa Isn&#39;t the Only One Landing in December">
+  <meta name="twitter:description" content="Are LLMs fueling a surge in holiday zero-days, or is it just PagerDuty PTSD? A look at CVE volume, AI acceleration, and why December hurts so much.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Posts",
+      "item": "http://localhost:1313/posts/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "The Ghost of Zero-Day Past: Why Santa Isn't the Only One Landing in December",
+      "item": "http://localhost:1313/posts/ghost-of-zero-day-past/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "The Ghost of Zero-Day Past: Why Santa Isn't the Only One Landing in December",
+  "name": "The Ghost of Zero-Day Past: Why Santa Isn\u0027t the Only One Landing in December",
+  "description": "Are LLMs fueling a surge in holiday zero-days, or is it just PagerDuty PTSD? A look at CVE volume, AI acceleration, and why December hurts so much.",
+  "keywords": [
+    "devsecops", "appsec", "vulnerabilities", "ai", "threat-intel", "incident-response"
+  ],
+  "articleBody": "Every December, right as you’re setting your Slack status to a little Christmas tree and thinking about mince pies, the universe hands you the same unwanted gift: a “drop everything, cancel your PTO” critical vulnerability.\nIf you’ve worked in DevSecOps or AppSec for more than a couple of years, you probably get a Pavlovian flinch whenever a Java library starts trending on social media in mid-December. Most of us still carry the collective scar tissue from Log4Shell landing right before Christmas in 2021. Lately, with LLM coding assistants and AI security tools baked into everyone’s workflows, it feels like the pace of critical bugs isn’t just picking up—it’s actively gunning for our holiday break.\nOn the train into work the other morning, I decided to sanity-check my own gut feeling. My hypothesis was straightforward: Since mainstream LLM adoption, are we seeing way more CVEs and zero-days, and do they actually cluster around Thanksgiving and Christmas?\nThe short answer: Your gut is spot-on about the volume and speed, and your PagerDuty PTSD is completely valid. The calendar story, though, is a bit more nuanced than “hackers wait for Turkey and Carols.”\n1. The CVE Firehose is Wide Open If your morning coffee feels incomplete without triaging a wall of Dependabot PRs, you aren’t imagining things. The raw numbers have gone vertical.\nAccording to CVE Program metrics, annual published CVEs climbed from 20,161 in 2021 to 48,244 in 2025. In 2026, we blew past 72,812 before Q4 even kicked off.\nAnnual Published CVEs (CVE Program Metrics) 2021 | ███████░░░░░░░░░░░░░░░░░░ 20,161 2022 | █████████░░░░░░░░░░░░░░░░ 25,059 2023 | ██████████░░░░░░░░░░░░░░░ 28,961 2024 | ██████████████░░░░░░░░░░░ 40,077 2025 | █████████████████░░░░░░░░ 48,244 2026 | █████████████████████████ 72,812+ (Q1–Q3 alone!) Before we assume software engineering is suddenly broken beyond repair, there’s an important catch: more CVEs does not mean the internet is proportionally more on fire.\nA huge chunk of this jump comes down to reporting mechanics—more automated CNAs (CVE Numbering Authorities), broader assignment rules (like the Linux kernel assigning CVEs to almost every upstream bug fix), and an army of researchers running automated scanners. Brandefense’s 2026 analysis points out that CISA’s Known Exploited Vulnerabilities (KEV) catalog has grown much slower than raw CVE totals.\nIn plain English: the noise is getting louder, even if the actual number of world-ending bugs isn’t scaling 1:1.\n2. Do Zero-Days Actually Spike at Christmas? Here is where my original hypothesis hit a wall. When you look at monthly publication trends—like CRACI’s CVE publication data—disclosures don’t magically spike during Thanksgiving or Christmas week. The biggest surges usually land earlier in the year, often around late summer and early autumn right after Black Hat and DEF CON.\nWhat is real, however, is the December Pressure Cooker.\nEnterprise vendors love clearing their backlogs before year-end code freezes. Microsoft’s December 2025 Patch Tuesday, for instance, included an actively exploited Windows Cloud Files zero-day (CVE-2025-62221) that landed on CISA’s KEV list the very same day (Krebs on Security, BleepingComputer). When a nasty fix lands in mid-December, the remediation window is brutally short before half the engineering org vanishes until January.\n3. Survivorship Bias and Attacker Math So if the bug pipeline isn’t seasonal, why do we all feel like December is cursed?\nImage idea / prompt: Clean editorial spot illustration of a desk calendar where March through November are calm grey, and December has a glowing red coffee stain and warning icon.\nFirst, we’re falling right into survivorship bias (mixed with a healthy dose of availability heuristic). Think about the vulnerabilities that actually live rent-free in your head. You don’t remember the 45 medium-severity CVEs you quietly patched on a rainy Tuesday in March—you merged the PR, grabbed lunch, and moved on.\nYou do remember spending December 11th, 2021, frantically hunting down buried log4j-core JAR files inside legacy containers while your family decorated the tree (CVE-2021-44228 / CISA Advisory AA21-356A). Only the painful, holiday-ruining bugs survive in our long-term memory, tricking us into thinking they happen every winter.\nSecond, threat actors read calendars too. They don’t need a special “Christmas zero-day” to ruin your week; they just sit on an existing exploit until defenders are running on a skeleton crew.\nThe Holiday Defender Gap What the Data Shows 52% of ransomware attacks Occur over a weekend or holiday (Semperis, 2025) 78% of organizations Cut SOC staffing by 50% or more during holidays (Semperis, 2025) -7 days mean time-to-exploit Active exploitation now frequently begins before a patch drops (Mandiant, 2026) Cybereason’s research found the exact same pattern: holiday attacks consistently take longer to spot, triage, and contain. Attackers aren’t waiting for Santa; they’re waiting for your out-of-office auto-reply.\n4. Where LLMs Actually Fit In So where does AI come into play? LLMs aren’t scheduling zero-days for Christmas Eve, but they have completely changed the speed and scale of the vulnerability lifecycle:\nFaster Bug Hunting: Google Threat Intelligence Group (2026) saw monthly vulnerability disclosures roughly double between January and August 2026, noting that AI is actively changing how researchers and attackers uncover flaws (a trend echoed in FIRST’s 2026 Mid-Year Forecast).\nBlink-and-You-Miss-It Weaponization: Even more worrying than discovery is how fast bugs get weaponized. LLMs make reverse-engineering and patch diffing—comparing a vendor’s security update against old code to build a working exploit—drastically faster. VulnCheck’s State of Exploitation 2026 found nearly 29% of 2025 KEVs were exploited on or before the day the CVE was published.\nAI hasn’t created a holiday curse; it has shrunk the window between “patch released” and “mass exploitation” from weeks down to hours.\nWhat to Do Before Your Train Pulls In My original hypothesis was half-right in spirit. We really are dealing with a massive surge in vulnerability volume and exploit speed, and AI is right in the middle of it.\nThe “holiday curse,” though, comes down to year-end vendor patch dumps, code freezes, thin on-call rotations, and survivorship bias from a few brutal December fires. If you want to keep your upcoming break intact, a few boring habits go a long way:\nWatch out for the “Code Freeze” Trap: Freezing feature deployments in December is smart, unless it accidentally blocks emergency dependency bumps and base-image rebuilds. Make sure your break-glass CI/CD pipelines stay unfrozen.\nFilter the Noise with Reachability: With 70,000+ CVEs a year, chasing every theoretical scanner alert will burn your team out before Thanksgiving. Lean on EPSS (Exploit Prediction Scoring System), CISA KEV filtering, and reachability analysis so you only page people for bugs that are actually callable in production.\nTest Your Skeleton Crew Access: Don’t wait until December 22nd to find out who has production registry permissions when your lead platform engineer is off-grid in a cabin.\nStay safe out there, keep your SBOMs clean, and may your December PagerDuty rotation be gloriously boring.\nSources \u0026 Further Reading CVE Program Metrics\nBrandefense: CVE Statistics 2026 — Why Vulnerability Volume is Surging\nCRACI: CVE Publication Trends\nMicrosoft MSRC: CVE-2025-62221 \u0026 Krebs on Security Coverage\nSemperis: 2025 Ransomware Holiday Risk Report\nCybereason: Holiday \u0026 Weekend Ransomware Attacks\nGoogle Threat Intelligence Group: Vulnerability Trends in the AI Era (2026)\nFIRST: 2026 Mid-Year Vulnerability Forecast\nGoogle Cloud / Mandiant: M-Trends 2026\nVulnCheck: State of Exploitation 2026\n",
+  "wordCount" : "1190",
+  "inLanguage": "en",
+  "datePublished": "2026-11-20T12:00:00Z",
+  "dateModified": "2026-11-20T12:00:00Z",
+  "author":{
+    "@type": "Person",
+    "name": "James"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "http://localhost:1313/posts/ghost-of-zero-day-past/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Distroless",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "http://localhost:1313/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="header-nav">
+        <div class="logo">
+            <a href="http://localhost:1313/" accesskey="h" title="Distroless (Alt + H)">Distroless</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu" class="menu">
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      The Ghost of Zero-Day Past: Why Santa Isn&#39;t the Only One Landing in December
+    </h1>
+    <div class="post-description">
+      Are LLMs fueling a surge in holiday zero-days, or is it just PagerDuty PTSD? A look at CVE volume, AI acceleration, and why December hurts so much.
+    </div>
+    <div class="post-meta">
+
+<span title='2026-11-20T12:00:00+00:00'>November 20, 2026</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>James</span>
+
+</div>
+  </header> 
+  <div class="post-content md-content"><p>Every December, right as you’re setting your Slack status to a little Christmas tree and thinking about mince pies, the universe hands you the same unwanted gift: a &ldquo;drop everything, cancel your PTO&rdquo; critical vulnerability.</p>
+<p>If you’ve worked in DevSecOps or AppSec for more than a couple of years, you probably get a Pavlovian flinch whenever a Java library starts trending on social media in mid-December. Most of us still carry the collective scar tissue from <strong>Log4Shell</strong> landing right before Christmas in 2021. Lately, with LLM coding assistants and AI security tools baked into everyone’s workflows, it feels like the pace of critical bugs isn&rsquo;t just picking up—it&rsquo;s actively gunning for our holiday break.</p>
+<p><img alt="DevSecOps team at Christmas" loading="lazy" src="/images/posts/ghost-of-zero-day-past/devsec-xmas.jpg"></p>
+<p>On the train into work the other morning, I decided to sanity-check my own gut feeling. My hypothesis was straightforward: <strong>Since mainstream LLM adoption, are we seeing way more CVEs and zero-days, and do they actually cluster around Thanksgiving and Christmas?</strong></p>
+<p><strong>The short answer:</strong> Your gut is spot-on about the volume and speed, and your PagerDuty PTSD is completely valid. The calendar story, though, is a bit more nuanced than <em>&ldquo;hackers wait for Turkey and Carols.&rdquo;</em></p>
+<h2 id="1-the-cve-firehose-is-wide-open">1. The CVE Firehose is Wide Open<a hidden class="anchor" aria-hidden="true" href="#1-the-cve-firehose-is-wide-open">#</a></h2>
+<p>If your morning coffee feels incomplete without triaging a wall of Dependabot PRs, you aren’t imagining things. The raw numbers have gone vertical.</p>
+<p>According to <a href="https://www.cve.org/About/Metrics">CVE Program metrics</a>, annual published CVEs climbed from <strong>20,161 in 2021</strong> to <strong>48,244 in 2025</strong>. In 2026, we blew past <strong>72,812</strong> before Q4 even kicked off.</p>
+<pre tabindex="0"><code>Annual Published CVEs (CVE Program Metrics)
+2021 | ███████░░░░░░░░░░░░░░░░░░  20,161
+2022 | █████████░░░░░░░░░░░░░░░░  25,059
+2023 | ██████████░░░░░░░░░░░░░░░  28,961
+2024 | ██████████████░░░░░░░░░░░  40,077
+2025 | █████████████████░░░░░░░░  48,244
+2026 | █████████████████████████  72,812+ (Q1–Q3 alone!)
+</code></pre><p>Before we assume software engineering is suddenly broken beyond repair, there&rsquo;s an important catch: <strong>more CVEs does not mean the internet is proportionally more on fire.</strong></p>
+<p>A huge chunk of this jump comes down to reporting mechanics—more automated CNAs (CVE Numbering Authorities), broader assignment rules (like the Linux kernel assigning CVEs to almost every upstream bug fix), and an army of researchers running automated scanners. <a href="https://brandefense.io/blog/cve-statistics-2026-why-vulnerability-volume-is-surging">Brandefense’s 2026 analysis</a> points out that CISA’s Known Exploited Vulnerabilities (KEV) catalog has grown <em>much</em> slower than raw CVE totals.</p>
+<p>In plain English: the noise is getting louder, even if the actual number of world-ending bugs isn&rsquo;t scaling 1:1.</p>
+<h2 id="2-do-zero-days-actually-spike-at-christmas">2. Do Zero-Days Actually Spike at Christmas?<a hidden class="anchor" aria-hidden="true" href="#2-do-zero-days-actually-spike-at-christmas">#</a></h2>
+<p>Here is where my original hypothesis hit a wall. When you look at monthly publication trends—like <a href="https://craci.com/resources/CVE-publication-trends">CRACI’s CVE publication data</a>—disclosures don’t magically spike during Thanksgiving or Christmas week. The biggest surges usually land earlier in the year, often around late summer and early autumn right after Black Hat and DEF CON.</p>
+<p>What <em>is</em> real, however, is the <strong>December Pressure Cooker</strong>.</p>
+<p>Enterprise vendors love clearing their backlogs before year-end code freezes. Microsoft’s December 2025 Patch Tuesday, for instance, included an actively exploited Windows Cloud Files zero-day (<a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-62221">CVE-2025-62221</a>) that landed on CISA’s KEV list the very same day (<a href="https://krebsonsecurity.com/2025/12/microsoft-patch-tuesday-december-2025-edition/">Krebs on Security</a>, <a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-december-2025-patch-tuesday-fixes-3-zero-days-57-flaws/">BleepingComputer</a>). When a nasty fix lands in mid-December, the remediation window is brutally short before half the engineering org vanishes until January.</p>
+<h2 id="3-survivorship-bias-and-attacker-math">3. Survivorship Bias and Attacker Math<a hidden class="anchor" aria-hidden="true" href="#3-survivorship-bias-and-attacker-math">#</a></h2>
+<p>So if the bug pipeline isn&rsquo;t seasonal, why do we all feel like December is cursed?</p>
+<p><em>Image idea / prompt: Clean editorial spot illustration of a desk calendar where March through November are calm grey, and December has a glowing red coffee stain and warning icon.</em></p>
+<p>First, we’re falling right into <strong>survivorship bias</strong> (mixed with a healthy dose of availability heuristic). Think about the vulnerabilities that actually live rent-free in your head. You don&rsquo;t remember the 45 medium-severity CVEs you quietly patched on a rainy Tuesday in March—you merged the PR, grabbed lunch, and moved on.</p>
+<p>You <em>do</em> remember spending December 11th, 2021, frantically hunting down buried <code>log4j-core</code> JAR files inside legacy containers while your family decorated the tree (<a href="https://www.cve.org/CVERecord?id=CVE-2021-44228">CVE-2021-44228</a> / <a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-356a">CISA Advisory AA21-356A</a>). Only the painful, holiday-ruining bugs survive in our long-term memory, tricking us into thinking they happen every winter.</p>
+<p>Second, threat actors read calendars too. They don&rsquo;t need a special &ldquo;Christmas zero-day&rdquo; to ruin your week; they just sit on an existing exploit until defenders are running on a skeleton crew.</p>
+<p><img alt="Skeleton IT Dept." loading="lazy" src="/images/posts/ghost-of-zero-day-past/skeleton-crew.jpg"></p>
+<table>
+	<thead>
+			<tr>
+					<th>The Holiday Defender Gap</th>
+					<th>What the Data Shows</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>52% of ransomware attacks</strong></td>
+					<td>Occur over a weekend or holiday (<a href="https://www.semperis.com/ransomware-holiday-risk-report/">Semperis, 2025</a>)</td>
+			</tr>
+			<tr>
+					<td><strong>78% of organizations</strong></td>
+					<td>Cut SOC staffing by 50% or more during holidays (<a href="https://www.semperis.com/ransomware-holiday-risk-report/">Semperis, 2025</a>)</td>
+			</tr>
+			<tr>
+					<td><strong>-7 days mean time-to-exploit</strong></td>
+					<td>Active exploitation now frequently begins <em>before</em> a patch drops (<a href="https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026">Mandiant, 2026</a>)</td>
+			</tr>
+	</tbody>
+</table>
+<p><a href="https://www.cybereason.com/blog/holiday-weekend-ransomware-attacks-continue-to-hit-companies-hard">Cybereason’s research</a> found the exact same pattern: holiday attacks consistently take longer to spot, triage, and contain. Attackers aren&rsquo;t waiting for Santa; they&rsquo;re waiting for your out-of-office auto-reply.</p>
+<h2 id="4-where-llms-actually-fit-in">4. Where LLMs Actually Fit In<a hidden class="anchor" aria-hidden="true" href="#4-where-llms-actually-fit-in">#</a></h2>
+<p>So where does AI come into play? LLMs aren&rsquo;t scheduling zero-days for Christmas Eve, but they have completely changed the <strong>speed and scale</strong> of the vulnerability lifecycle:</p>
+<ul>
+<li>
+<p><strong>Faster Bug Hunting:</strong> <a href="https://cloud.google.com/blog/topics/threat-intelligence/vulnerability-discovery-and-exploitation-trends-in-the-ai-era">Google Threat Intelligence Group (2026)</a> saw monthly vulnerability disclosures roughly double between January and August 2026, noting that AI is actively changing how researchers and attackers uncover flaws (a trend echoed in <a href="https://www.first.org/newsroom/releases/20260615">FIRST’s 2026 Mid-Year Forecast</a>).</p>
+</li>
+<li>
+<p><strong>Blink-and-You-Miss-It Weaponization:</strong> Even more worrying than discovery is how fast bugs get weaponized. LLMs make reverse-engineering and <em>patch diffing</em>—comparing a vendor&rsquo;s security update against old code to build a working exploit—drastically faster. <a href="https://www.vulncheck.com/blog/state-of-exploitation-2026">VulnCheck’s State of Exploitation 2026</a> found nearly <strong>29% of 2025 KEVs</strong> were exploited on or before the day the CVE was published.</p>
+</li>
+</ul>
+<p>AI hasn&rsquo;t created a holiday curse; it has shrunk the window between <em>&ldquo;patch released&rdquo;</em> and <em>&ldquo;mass exploitation&rdquo;</em> from weeks down to hours.</p>
+<h2 id="what-to-do-before-your-train-pulls-in">What to Do Before Your Train Pulls In<a hidden class="anchor" aria-hidden="true" href="#what-to-do-before-your-train-pulls-in">#</a></h2>
+<p>My original hypothesis was half-right in spirit. We really are dealing with a massive surge in vulnerability volume and exploit speed, and AI is right in the middle of it.</p>
+<p>The &ldquo;holiday curse,&rdquo; though, comes down to year-end vendor patch dumps, code freezes, thin on-call rotations, and survivorship bias from a few brutal December fires. If you want to keep your upcoming break intact, a few boring habits go a long way:</p>
+<ol>
+<li>
+<p><strong>Watch out for the &ldquo;Code Freeze&rdquo; Trap:</strong> Freezing feature deployments in December is smart, <em>unless</em> it accidentally blocks emergency dependency bumps and base-image rebuilds. Make sure your break-glass CI/CD pipelines stay unfrozen.</p>
+</li>
+<li>
+<p><strong>Filter the Noise with Reachability:</strong> With 70,000+ CVEs a year, chasing every theoretical scanner alert will burn your team out before Thanksgiving. Lean on EPSS (Exploit Prediction Scoring System), CISA KEV filtering, and reachability analysis so you only page people for bugs that are actually callable in production.</p>
+</li>
+<li>
+<p><strong>Test Your Skeleton Crew Access:</strong> Don&rsquo;t wait until December 22nd to find out who has production registry permissions when your lead platform engineer is off-grid in a cabin.</p>
+</li>
+</ol>
+<p>Stay safe out there, keep your SBOMs clean, and may your December PagerDuty rotation be gloriously boring.</p>
+<h3 id="sources--further-reading">Sources &amp; Further Reading<a hidden class="anchor" aria-hidden="true" href="#sources--further-reading">#</a></h3>
+<ul>
+<li>
+<p><a href="https://www.cve.org/About/Metrics">CVE Program Metrics</a></p>
+</li>
+<li>
+<p><a href="https://brandefense.io/blog/cve-statistics-2026-why-vulnerability-volume-is-surging">Brandefense: CVE Statistics 2026 — Why Vulnerability Volume is Surging</a></p>
+</li>
+<li>
+<p><a href="https://craci.com/resources/CVE-publication-trends">CRACI: CVE Publication Trends</a></p>
+</li>
+<li>
+<p><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-62221">Microsoft MSRC: CVE-2025-62221</a> &amp; <a href="https://krebsonsecurity.com/2025/12/microsoft-patch-tuesday-december-2025-edition/">Krebs on Security Coverage</a></p>
+</li>
+<li>
+<p><a href="https://www.semperis.com/ransomware-holiday-risk-report/">Semperis: 2025 Ransomware Holiday Risk Report</a></p>
+</li>
+<li>
+<p><a href="https://www.cybereason.com/blog/holiday-weekend-ransomware-attacks-continue-to-hit-companies-hard">Cybereason: Holiday &amp; Weekend Ransomware Attacks</a></p>
+</li>
+<li>
+<p><a href="https://cloud.google.com/blog/topics/threat-intelligence/vulnerability-discovery-and-exploitation-trends-in-the-ai-era">Google Threat Intelligence Group: Vulnerability Trends in the AI Era (2026)</a></p>
+</li>
+<li>
+<p><a href="https://www.first.org/newsroom/releases/20260615">FIRST: 2026 Mid-Year Vulnerability Forecast</a></p>
+</li>
+<li>
+<p><a href="https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026">Google Cloud / Mandiant: M-Trends 2026</a></p>
+</li>
+<li>
+<p><a href="https://www.vulncheck.com/blog/state-of-exploitation-2026">VulnCheck: State of Exploitation 2026</a></p>
+</li>
+</ul>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="http://localhost:1313/tags/devsecops/">Devsecops</a></li>
+      <li><a href="http://localhost:1313/tags/appsec/">Appsec</a></li>
+      <li><a href="http://localhost:1313/tags/vulnerabilities/">Vulnerabilities</a></li>
+      <li><a href="http://localhost:1313/tags/ai/">Ai</a></li>
+      <li><a href="http://localhost:1313/tags/threat-intel/">Threat-Intel</a></li>
+      <li><a href="http://localhost:1313/tags/incident-response/">Incident-Response</a></li>
+    </ul>
+<nav class="paginav">
+  <a class="next" href="http://localhost:1313/posts/first-post/">
+    <span class="title">Next »</span>
+    <span>Hardening CI/CD Pipelines: Why Minimal Containers Matter</span>
+  </a>
+</nav>
+
+
+<ul class="share-buttons">
+    <li>
+        <a target="_blank" rel="noopener noreferrer" aria-label="share The Ghost of Zero-Day Past: Why Santa Isn&#39;t the Only One Landing in December on x"
+            href="https://x.com/intent/tweet/?text=The%20Ghost%20of%20Zero-Day%20Past%3a%20Why%20Santa%20Isn%27t%20the%20Only%20One%20Landing%20in%20December&amp;url=http%3a%2f%2flocalhost%3a1313%2fposts%2fghost-of-zero-day-past%2f&amp;hashtags=devsecops%2cappsec%2cvulnerabilities%2cai%2cthreat-intel%2cincident-response">
+            <svg version="1.1" viewBox="0 0 512 512" xml:space="preserve" height="30px" width="30px" fill="currentColor">
+                <path
+                    d="M512 62.554 L 512 449.446 C 512 483.97 483.97 512 449.446 512 L 62.554 512 C 28.03 512 0 483.97 0 449.446 L 0 62.554 C 0 28.03 28.029 0 62.554 0 L 449.446 0 C 483.971 0 512 28.03 512 62.554 Z M 269.951 190.75 L 182.567 75.216 L 56 75.216 L 207.216 272.95 L 63.9 436.783 L 125.266 436.783 L 235.9 310.383 L 332.567 436.783 L 456 436.783 L 298.367 228.367 L 432.367 75.216 L 371.033 75.216 Z M 127.633 110 L 164.101 110 L 383.481 400.065 L 349.5 400.065 Z" />
+            </svg>
+        </a>
+    </li>
+    <li>
+        <a target="_blank" rel="noopener noreferrer" aria-label="share The Ghost of Zero-Day Past: Why Santa Isn&#39;t the Only One Landing in December on linkedin"
+            href="https://www.linkedin.com/shareArticle?mini=true&amp;url=http%3a%2f%2flocalhost%3a1313%2fposts%2fghost-of-zero-day-past%2f&amp;title=The%20Ghost%20of%20Zero-Day%20Past%3a%20Why%20Santa%20Isn%27t%20the%20Only%20One%20Landing%20in%20December&amp;summary=The%20Ghost%20of%20Zero-Day%20Past%3a%20Why%20Santa%20Isn%27t%20the%20Only%20One%20Landing%20in%20December&amp;source=http%3a%2f%2flocalhost%3a1313%2fposts%2fghost-of-zero-day-past%2f">
+            <svg version="1.1" viewBox="0 0 512 512" xml:space="preserve" height="30px" width="30px" fill="currentColor">
+                <path
+                    d="M449.446,0c34.525,0 62.554,28.03 62.554,62.554l0,386.892c0,34.524 -28.03,62.554 -62.554,62.554l-386.892,0c-34.524,0 -62.554,-28.03 -62.554,-62.554l0,-386.892c0,-34.524 28.029,-62.554 62.554,-62.554l386.892,0Zm-288.985,423.278l0,-225.717l-75.04,0l0,225.717l75.04,0Zm270.539,0l0,-129.439c0,-69.333 -37.018,-101.586 -86.381,-101.586c-39.804,0 -57.634,21.891 -67.617,37.266l0,-31.958l-75.021,0c0.995,21.181 0,225.717 0,225.717l75.02,0l0,-126.056c0,-6.748 0.486,-13.492 2.474,-18.315c5.414,-13.475 17.767,-27.434 38.494,-27.434c27.135,0 38.007,20.707 38.007,51.037l0,120.768l75.024,0Zm-307.552,-334.556c-25.674,0 -42.448,16.879 -42.448,39.002c0,21.658 16.264,39.002 41.455,39.002l0.484,0c26.165,0 42.452,-17.344 42.452,-39.002c-0.485,-22.092 -16.241,-38.954 -41.943,-39.002Z" />
+            </svg>
+        </a>
+    </li>
+    <li>
+        <a target="_blank" rel="noopener noreferrer" aria-label="share The Ghost of Zero-Day Past: Why Santa Isn&#39;t the Only One Landing in December on reddit"
+            href="https://reddit.com/submit?url=http%3a%2f%2flocalhost%3a1313%2fposts%2fghost-of-zero-day-past%2f&title=The%20Ghost%20of%20Zero-Day%20Past%3a%20Why%20Santa%20Isn%27t%20the%20Only%20One%20Landing%20in%20December">
+            <svg version="1.1" viewBox="0 0 512 512" xml:space="preserve" height="30px" width="30px" fill="currentColor">
+                <path
+                    d="M449.446,0c34.525,0 62.554,28.03 62.554,62.554l0,386.892c0,34.524 -28.03,62.554 -62.554,62.554l-386.892,0c-34.524,0 -62.554,-28.03 -62.554,-62.554l0,-386.892c0,-34.524 28.029,-62.554 62.554,-62.554l386.892,0Zm-3.446,265.638c0,-22.964 -18.616,-41.58 -41.58,-41.58c-11.211,0 -21.361,4.457 -28.841,11.666c-28.424,-20.508 -67.586,-33.757 -111.204,-35.278l18.941,-89.121l61.884,13.157c0.756,15.734 13.642,28.29 29.56,28.29c16.407,0 29.706,-13.299 29.706,-29.701c0,-16.403 -13.299,-29.702 -29.706,-29.702c-11.666,0 -21.657,6.792 -26.515,16.578l-69.105,-14.69c-1.922,-0.418 -3.939,-0.042 -5.585,1.036c-1.658,1.073 -2.811,2.761 -3.224,4.686l-21.152,99.438c-44.258,1.228 -84.046,14.494 -112.837,35.232c-7.468,-7.164 -17.589,-11.591 -28.757,-11.591c-22.965,0 -41.585,18.616 -41.585,41.58c0,16.896 10.095,31.41 24.568,37.918c-0.639,4.135 -0.99,8.328 -0.99,12.576c0,63.977 74.469,115.836 166.33,115.836c91.861,0 166.334,-51.859 166.334,-115.836c0,-4.218 -0.347,-8.387 -0.977,-12.493c14.564,-6.47 24.735,-21.034 24.735,-38.001Zm-119.474,108.193c-20.27,20.241 -59.115,21.816 -70.534,21.816c-11.428,0 -50.277,-1.575 -70.522,-21.82c-3.007,-3.008 -3.007,-7.882 0,-10.889c3.003,-2.999 7.882,-3.003 10.885,0c12.777,12.781 40.11,17.317 59.637,17.317c19.522,0 46.86,-4.536 59.657,-17.321c3.016,-2.999 7.886,-2.995 10.885,0.008c3.008,3.011 3.003,7.882 -0.008,10.889Zm-5.23,-48.781c-16.373,0 -29.701,-13.324 -29.701,-29.698c0,-16.381 13.328,-29.714 29.701,-29.714c16.378,0 29.706,13.333 29.706,29.714c0,16.374 -13.328,29.698 -29.706,29.698Zm-160.386,-29.702c0,-16.381 13.328,-29.71 29.714,-29.71c16.369,0 29.689,13.329 29.689,29.71c0,16.373 -13.32,29.693 -29.689,29.693c-16.386,0 -29.714,-13.32 -29.714,-29.693Z" />
+            </svg>
+        </a>
+    </li>
+    <li>
+        <a target="_blank" rel="noopener noreferrer" aria-label="share The Ghost of Zero-Day Past: Why Santa Isn&#39;t the Only One Landing in December on facebook"
+            href="https://facebook.com/sharer/sharer.php?u=http%3a%2f%2flocalhost%3a1313%2fposts%2fghost-of-zero-day-past%2f">
+            <svg version="1.1" viewBox="0 0 512 512" xml:space="preserve" height="30px" width="30px" fill="currentColor">
+                <path
+                    d="M449.446,0c34.525,0 62.554,28.03 62.554,62.554l0,386.892c0,34.524 -28.03,62.554 -62.554,62.554l-106.468,0l0,-192.915l66.6,0l12.672,-82.621l-79.272,0l0,-53.617c0,-22.603 11.073,-44.636 46.58,-44.636l36.042,0l0,-70.34c0,0 -32.71,-5.582 -63.982,-5.582c-65.288,0 -107.96,39.569 -107.96,111.204l0,62.971l-72.573,0l0,82.621l72.573,0l0,192.915l-191.104,0c-34.524,0 -62.554,-28.03 -62.554,-62.554l0,-386.892c0,-34.524 28.029,-62.554 62.554,-62.554l386.892,0Z" />
+            </svg>
+        </a>
+    </li>
+    <li>
+        <a target="_blank" rel="noopener noreferrer" aria-label="share The Ghost of Zero-Day Past: Why Santa Isn&#39;t the Only One Landing in December on whatsapp"
+            href="https://api.whatsapp.com/send?text=The%20Ghost%20of%20Zero-Day%20Past%3a%20Why%20Santa%20Isn%27t%20the%20Only%20One%20Landing%20in%20December%20-%20http%3a%2f%2flocalhost%3a1313%2fposts%2fghost-of-zero-day-past%2f">
+            <svg version="1.1" viewBox="0 0 512 512" xml:space="preserve" height="30px" width="30px" fill="currentColor">
+                <path
+                    d="M449.446,0c34.525,0 62.554,28.03 62.554,62.554l0,386.892c0,34.524 -28.03,62.554 -62.554,62.554l-386.892,0c-34.524,0 -62.554,-28.03 -62.554,-62.554l0,-386.892c0,-34.524 28.029,-62.554 62.554,-62.554l386.892,0Zm-58.673,127.703c-33.842,-33.881 -78.847,-52.548 -126.798,-52.568c-98.799,0 -179.21,80.405 -179.249,179.234c-0.013,31.593 8.241,62.428 23.927,89.612l-25.429,92.884l95.021,-24.925c26.181,14.28 55.659,21.807 85.658,21.816l0.074,0c98.789,0 179.206,-80.413 179.247,-179.243c0.018,-47.895 -18.61,-92.93 -52.451,-126.81Zm-126.797,275.782l-0.06,0c-26.734,-0.01 -52.954,-7.193 -75.828,-20.767l-5.441,-3.229l-56.386,14.792l15.05,-54.977l-3.542,-5.637c-14.913,-23.72 -22.791,-51.136 -22.779,-79.287c0.033,-82.142 66.867,-148.971 149.046,-148.971c39.793,0.014 77.199,15.531 105.329,43.692c28.128,28.16 43.609,65.592 43.594,105.4c-0.034,82.149 -66.866,148.983 -148.983,148.984Zm81.721,-111.581c-4.479,-2.242 -26.499,-13.075 -30.604,-14.571c-4.105,-1.495 -7.091,-2.241 -10.077,2.241c-2.986,4.483 -11.569,14.572 -14.182,17.562c-2.612,2.988 -5.225,3.364 -9.703,1.12c-4.479,-2.241 -18.91,-6.97 -36.017,-22.23c-13.314,-11.876 -22.304,-26.542 -24.916,-31.026c-2.612,-4.484 -0.279,-6.908 1.963,-9.14c2.016,-2.007 4.48,-5.232 6.719,-7.847c2.24,-2.615 2.986,-4.484 4.479,-7.472c1.493,-2.99 0.747,-5.604 -0.374,-7.846c-1.119,-2.241 -10.077,-24.288 -13.809,-33.256c-3.635,-8.733 -7.327,-7.55 -10.077,-7.688c-2.609,-0.13 -5.598,-0.158 -8.583,-0.158c-2.986,0 -7.839,1.121 -11.944,5.604c-4.105,4.484 -15.675,15.32 -15.675,37.364c0,22.046 16.048,43.342 18.287,46.332c2.24,2.99 31.582,48.227 76.511,67.627c10.685,4.615 19.028,7.371 25.533,9.434c10.728,3.41 20.492,2.929 28.209,1.775c8.605,-1.285 26.499,-10.833 30.231,-21.295c3.732,-10.464 3.732,-19.431 2.612,-21.298c-1.119,-1.869 -4.105,-2.99 -8.583,-5.232Z" />
+            </svg>
+        </a>
+    </li>
+    <li>
+        <a target="_blank" rel="noopener noreferrer" aria-label="share The Ghost of Zero-Day Past: Why Santa Isn&#39;t the Only One Landing in December on telegram"
+            href="https://telegram.me/share/url?text=The%20Ghost%20of%20Zero-Day%20Past%3a%20Why%20Santa%20Isn%27t%20the%20Only%20One%20Landing%20in%20December&amp;url=http%3a%2f%2flocalhost%3a1313%2fposts%2fghost-of-zero-day-past%2f">
+            <svg version="1.1" xml:space="preserve" viewBox="2 2 28 28" height="30px" width="30px" fill="currentColor">
+                <path
+                    d="M26.49,29.86H5.5a3.37,3.37,0,0,1-2.47-1,3.35,3.35,0,0,1-1-2.47V5.48A3.36,3.36,0,0,1,3,3,3.37,3.37,0,0,1,5.5,2h21A3.38,3.38,0,0,1,29,3a3.36,3.36,0,0,1,1,2.46V26.37a3.35,3.35,0,0,1-1,2.47A3.38,3.38,0,0,1,26.49,29.86Zm-5.38-6.71a.79.79,0,0,0,.85-.66L24.73,9.24a.55.55,0,0,0-.18-.46.62.62,0,0,0-.41-.17q-.08,0-16.53,6.11a.59.59,0,0,0-.41.59.57.57,0,0,0,.43.52l4,1.24,1.61,4.83a.62.62,0,0,0,.63.43.56.56,0,0,0,.4-.17L16.54,20l4.09,3A.9.9,0,0,0,21.11,23.15ZM13.8,20.71l-1.21-4q8.72-5.55,8.78-5.55c.15,0,.23,0,.23.16a.18.18,0,0,1,0,.06s-2.51,2.3-7.52,6.8Z" />
+            </svg>
+        </a>
+    </li>
+    <li>
+        <a target="_blank" rel="noopener noreferrer" aria-label="share The Ghost of Zero-Day Past: Why Santa Isn&#39;t the Only One Landing in December on ycombinator"
+            href="https://news.ycombinator.com/submitlink?t=The%20Ghost%20of%20Zero-Day%20Past%3a%20Why%20Santa%20Isn%27t%20the%20Only%20One%20Landing%20in%20December&u=http%3a%2f%2flocalhost%3a1313%2fposts%2fghost-of-zero-day-past%2f">
+            <svg version="1.1" xml:space="preserve" width="30px" height="30px" viewBox="0 0 512 512" fill="currentColor"
+                xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape">
+                <path
+                    d="M449.446 0C483.971 0 512 28.03 512 62.554L512 449.446C512 483.97 483.97 512 449.446 512L62.554 512C28.03 512 0 483.97 0 449.446L0 62.554C0 28.03 28.029 0 62.554 0L449.446 0ZM183.8767 87.9921H121.8427L230.6673 292.4508V424.0079H281.3328V292.4508L390.1575 87.9921H328.1233L256 238.2489z" />
+            </svg>
+        </a>
+    </li>
+</ul>
+
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="http://localhost:1313/">Distroless</a></span> · 
+
+    
+    
+    <span>
+        Powered by
+        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        
+        let menuScrollTimeout;
+        menu.addEventListener("scroll", function () {
+            clearTimeout(menuScrollTimeout);
+            menuScrollTimeout = setTimeout(function () {
+                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+            }, 150);
+        }, { passive: true });
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                target.scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                target.scrollIntoView();
+            }
+            
+            
+            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var toplink = document.getElementById("top-link");
+    var scrollTicking = false;
+    
+    window.addEventListener("scroll", function () {
+        if (scrollTicking) {
+            return;
+        }
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+            const scrollThreshold = window.innerHeight;
+            const shown = document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold;
+            toplink.classList.toggle("hidden", !shown);
+            scrollTicking = false;
+        });
+    }, { passive: true });
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

@@ -6,8 +6,15 @@
     <description>Recent content in Posts on Distroless</description>
     <generator>Hugo</generator>
     <language>en-us</language>
-    <lastBuildDate>Fri, 30 Oct 2026 21:44:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 20 Nov 2026 12:00:00 +0000</lastBuildDate>
     <atom:link href="http://localhost:1313/posts/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>The Ghost of Zero-Day Past: Why Santa Isn&#39;t the Only One Landing in December</title>
+      <link>http://localhost:1313/posts/ghost-of-zero-day-past/</link>
+      <pubDate>Fri, 20 Nov 2026 12:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/ghost-of-zero-day-past/</guid>
+      <description>Are LLMs fueling a surge in holiday zero-days, or is it just PagerDuty PTSD? A look at CVE volume, AI acceleration, and why December hurts so much.</description>
+    </item>
     <item>
       <title>Hardening CI/CD Pipelines: Why Minimal Containers Matter</title>
       <link>http://localhost:1313/posts/first-post/</link>

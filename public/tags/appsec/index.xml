@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Appsec on Distroless</title>
+    <link>http://localhost:1313/tags/appsec/</link>
+    <description>Recent content in Appsec on Distroless</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <lastBuildDate>Fri, 20 Nov 2026 12:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/appsec/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>The Ghost of Zero-Day Past: Why Santa Isn&#39;t the Only One Landing in December</title>
+      <link>http://localhost:1313/posts/ghost-of-zero-day-past/</link>
+      <pubDate>Fri, 20 Nov 2026 12:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/ghost-of-zero-day-past/</guid>
+      <description>Are LLMs fueling a surge in holiday zero-days, or is it just PagerDuty PTSD? A look at CVE volume, AI acceleration, and why December hurts so much.</description>
+    </item>
+  </channel>
+</rss>
