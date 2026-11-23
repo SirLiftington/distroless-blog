@@ -53,9 +53,6 @@ Enterprise vendors love clearing their backlogs before year-end code freezes. Mi
 
 So if the bug pipeline isn't seasonal, why do we all feel like December is cursed?
 
-
-*Image idea / prompt: Clean editorial spot illustration of a desk calendar where March through November are calm grey, and December has a glowing red coffee stain and warning icon.*
-
 First, we’re falling right into **survivorship bias** (mixed with a healthy dose of availability heuristic). Think about the vulnerabilities that actually live rent-free in your head. You don't remember the 45 medium-severity CVEs you quietly patched on a rainy Tuesday in March—you merged the PR, grabbed lunch, and moved on.
 
 You *do* remember spending December 11th, 2021, frantically hunting down buried `log4j-core` JAR files inside legacy containers while your family decorated the tree ([CVE-2021-44228](https://www.cve.org/CVERecord?id=CVE-2021-44228) / [CISA Advisory AA21-356A](https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-356a)). Only the painful, holiday-ruining bugs survive in our long-term memory, tricking us into thinking they happen every winter.
