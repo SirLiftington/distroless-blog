@@ -6,21 +6,21 @@
     <description>Recent content on Distroless</description>
     <generator>Hugo</generator>
     <language>en-us</language>
-    <lastBuildDate>Fri, 20 Nov 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 12:00:00 +0000</lastBuildDate>
     <atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Why My FROM scratch Nginx Spike Turned Into a Slim OS Franken-Image</title>
+      <link>http://localhost:1313/posts/from-scratch-from-hell/</link>
+      <pubDate>Sat, 05 Dec 2026 12:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/from-scratch-from-hell/</guid>
+      <description>Trying to build an Nginx container FROM scratch for a strict government security spike, why chasing libraries and utilities backfired, and where distroless images actually fit.</description>
+    </item>
     <item>
       <title>The Ghost of Zero-Day Past: Why Santa Isn&#39;t the Only One Landing in December</title>
       <link>http://localhost:1313/posts/ghost-of-zero-day-past/</link>
       <pubDate>Fri, 20 Nov 2026 12:00:00 +0000</pubDate>
       <guid>http://localhost:1313/posts/ghost-of-zero-day-past/</guid>
       <description>Are LLMs fueling a surge in holiday zero-days, or is it just PagerDuty PTSD? A look at CVE volume, AI acceleration, and why December hurts so much.</description>
-    </item>
-    <item>
-      <title>Hardening CI/CD Pipelines: Why Minimal Containers Matter</title>
-      <link>http://localhost:1313/posts/first-post/</link>
-      <pubDate>Fri, 30 Oct 2026 21:44:00 +0000</pubDate>
-      <guid>http://localhost:1313/posts/first-post/</guid>
-      <description>&lt;p&gt;Testing out the new static pipeline workflow. Here is why stripping unnecessary binaries out of runtime containers drastically cuts down your attack surface&amp;hellip;&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Kubernetes on Distroless</title>
+    <link>http://localhost:1313/tags/kubernetes/</link>
+    <description>Recent content in Kubernetes on Distroless</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <lastBuildDate>Sat, 05 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/kubernetes/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Why My FROM scratch Nginx Spike Turned Into a Slim OS Franken-Image</title>
+      <link>http://localhost:1313/posts/from-scratch-from-hell/</link>
+      <pubDate>Sat, 05 Dec 2026 12:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/from-scratch-from-hell/</guid>
+      <description>Trying to build an Nginx container FROM scratch for a strict government security spike, why chasing libraries and utilities backfired, and where distroless images actually fit.</description>
+    </item>
+  </channel>
+</rss>

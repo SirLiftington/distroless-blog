@@ -2,31 +2,46 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>http://localhost:1313/tags/appsec/</loc>
+    <lastmod>2026-12-05T12:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/categories/</loc>
+    <lastmod>2026-12-05T12:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/containers/</loc>
+    <lastmod>2026-12-05T12:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/devsecops/</loc>
+    <lastmod>2026-12-05T12:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/</loc>
+    <lastmod>2026-12-05T12:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/distroless/</loc>
+    <lastmod>2026-12-05T12:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/docker/</loc>
+    <lastmod>2026-12-05T12:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/kubernetes/</loc>
+    <lastmod>2026-12-05T12:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/posts/</loc>
+    <lastmod>2026-12-05T12:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/categories/security-engineering/</loc>
+    <lastmod>2026-12-05T12:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/</loc>
+    <lastmod>2026-12-05T12:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/posts/from-scratch-from-hell/</loc>
+    <lastmod>2026-12-05T12:00:00+00:00</lastmod>
+  </url><url>
     <loc>http://localhost:1313/tags/ai/</loc>
     <lastmod>2026-11-20T12:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/appsec/</loc>
-    <lastmod>2026-11-20T12:00:00+00:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/categories/</loc>
-    <lastmod>2026-11-20T12:00:00+00:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/tags/devsecops/</loc>
-    <lastmod>2026-11-20T12:00:00+00:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/</loc>
-    <lastmod>2026-11-20T12:00:00+00:00</lastmod>
-  </url><url>
     <loc>http://localhost:1313/tags/incident-response/</loc>
-    <lastmod>2026-11-20T12:00:00+00:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/posts/</loc>
-    <lastmod>2026-11-20T12:00:00+00:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/categories/security-engineering/</loc>
-    <lastmod>2026-11-20T12:00:00+00:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/tags/</loc>
     <lastmod>2026-11-20T12:00:00+00:00</lastmod>
   </url><url>
     <loc>http://localhost:1313/posts/ghost-of-zero-day-past/</loc>
@@ -37,8 +52,5 @@
   </url><url>
     <loc>http://localhost:1313/tags/vulnerabilities/</loc>
     <lastmod>2026-11-20T12:00:00+00:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/posts/first-post/</loc>
-    <lastmod>2026-10-30T21:44:00+00:00</lastmod>
   </url>
 </urlset>
